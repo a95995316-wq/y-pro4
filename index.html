@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Y-PRO</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#f5f7fb;
+}
+
+/* LOGIN */
+.login{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(45deg,#4facfe,#00f2fe);
+  color:white;
+}
+
+.login input{
+  padding:12px;
+  margin:8px;
+  border:none;
+  border-radius:8px;
+}
+
+.login button{
+  padding:10px 20px;
+  border:none;
+  border-radius:8px;
+  background:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+/* HEADER */
+.header{
+  background:black;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+}
+
+.logo{
+  font-weight:bold;
+}
+
+.menu{
+  cursor:pointer;
+}
+
+/* SEARCH */
+.search{
+  margin:10px;
+  padding:12px;
+  width:90%;
+  border-radius:25px;
+  border:none;
+}
+
+/* OFFER */
+.banner{
+  margin:10px;
+  padding:20px;
+  border-radius:15px;
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+  color:white;
+  font-weight:bold;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  padding:10px;
+}
+
+.card{
+  background:white;
+  padding:12px;
+  border-radius:12px;
+  text-align:center;
+  box-shadow:0 3px 10px rgba(0,0,0,0.1);
+  cursor:pointer;
+}
+
+.card img{
+  width:50px;
+}
+
+/* DETAILS */
+.details{
+  display:none;
+  padding:10px;
+}
+
+.problem{
+  background:white;
+  margin:8px;
+  padding:10px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+textarea{
+  width:95%;
+  margin:10px;
+  padding:10px;
+  border-radius:10px;
+}
+
+/* PERSON */
+.person{
+  background:white;
+  padding:10px;
+  margin:10px;
+  border-radius:10px;
+}
+
+button{
+  padding:6px;
+  border:none;
+  border-radius:6px;
+  margin:3px;
+}
+
+.call{background:#4CAF50;color:white;}
+.whatsapp{background:#25D366;color:white;}
+.book{background:#ff5722;color:white;width:90%;margin:10px;}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login" class="login">
+  <h2>Y-PRO</h2>
+  <p>Get services at home</p>
+  <input id="phone" placeholder="Phone Number">
+  <button onclick="sendOTP()">Send OTP</button>
+  <input id="otp" placeholder="Enter OTP">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- APP -->
+<div id="app" style="display:none;">
+
+<div class="header">
+  <div class="logo">🔧 Y-PRO</div>
+  <div class="menu">☰</div>
+</div>
+
+<input class="search" placeholder="Search services...">
+
+<div class="banner">
+  🔥 Services from ₹49 | Fast arrival in 15 mins
+</div>
+
+<!-- HOME -->
+<div id="home" class="grid">
+
+  <div class="card" onclick="openService('Electrician')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1048/1048315.png">
+    <p>Electrician</p>
+  </div>
+
+  <div class="card" onclick="openService('Plumber')">
+    <img src="https://cdn-icons-png.flaticon.com/512/3063/3063823.png">
+    <p>Plumber</p>
+  </div>
+
+  <div class="card" onclick="openService('Cleaning')">
+    <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+    <p>Cleaning</p>
+  </div>
+
+  <div class="card" onclick="openService('AC Repair')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1048/1048290.png">
+    <p>AC Repair</p>
+  </div>
+
+  <div class="card" onclick="openService('Babysitter')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946429.png">
+    <p>Babysitter</p>
+  </div>
+
+  <div class="card" onclick="openService('Painter')">
+    <img src="https://cdn-icons-png.flaticon.com/512/1048/1048300.png">
+    <p>Painter</p>
+  </div>
+
+</div>
+
+<!-- SERVICE DETAILS -->
+<div id="servicePage" class="details"></div>
+
+<!-- PROVIDERS -->
+<div id="providers" class="details"></div>
+
+</div>
+
+<script>
+
+let otpCode = "";
+
+function sendOTP(){
+  otpCode = Math.floor(1000 + Math.random()*9000);
+  alert("OTP: " + otpCode);
+}
+
+function login(){
+  let userOTP = document.getElementById("otp").value;
+  if(userOTP == otpCode){
+    document.getElementById("login").style.display="none";
+    document.getElementById("app").style.display="block";
+  }else{
+    alert("Wrong OTP");
+  }
+}
+
+/* SERVICE PAGE */
+function openService(type){
+  document.getElementById("home").style.display="none";
+  let box = document.getElementById("servicePage");
+  box.style.display="block";
+
+  box.innerHTML = `
+    <h2>${type}</h2>
+
+    <div class="problem">Fan Problem</div>
+    <div class="problem">Light Problem</div>
+    <div class="problem">Fuse Issue</div>
+    <div class="problem">MCB Problem</div>
+    <div class="problem">Wiring</div>
+    <div class="problem">Switchboard Issue</div>
+    <div class="problem">Others</div>
+
+    <textarea placeholder="Write your problem..."></textarea>
+
+    <button class="book" onclick="showProviders()">Book Service</button>
+    <button onclick="goHome()">⬅ Back</button>
+  `;
+}
+
+/* PROVIDERS */
+function showProviders(){
+  document.getElementById("servicePage").style.display="none";
+  let box = document.getElementById("providers");
+  box.style.display="block";
+
+  box.innerHTML = `
+    <h2>Available Workers</h2>
+
+    <div class="person">
+      <b>Rahul</b><br>
+      ⭐ 4.8<br>
+      ⏱️ 20 mins<br>
+      <button class="call">Call</button>
+      <button class="whatsapp">WhatsApp</button>
+    </div>
+
+    <div class="person">
+      <b>Amit</b><br>
+      ⭐ 4.5<br>
+      ⏱️ 30 mins<br>
+      <button class="call">Call</button>
+      <button class="whatsapp">WhatsApp</button>
+    </div>
+
+    <button onclick="goHome()">⬅ Home</button>
+  `;
+}
+
+function goHome(){
+  document.getElementById("home").style.display="grid";
+  document.getElementById("servicePage").style.display="none";
+  document.getElementById("providers").style.display="none";
+}
+
+</script>
+
+</body>
+</html>
